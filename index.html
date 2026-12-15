@@ -122,88 +122,6 @@
       display: block
     }
 
-/* CV Download Button */
-.cv-download {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 44px;
-    padding: 0 17px;
-    border: 1px solid rgba(40, 35, 30, 0.14);
-    border-radius: 50px;
-    background: rgba(255, 255, 255, 0.65);
-    color: #292521;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: -0.2px;
-    white-space: nowrap;
-    transition: all 0.3s ease;
-}
-
-.cv-icon {
-    font-size: 18px;
-    font-weight: 500;
-    transition: transform 0.3s ease;
-}
-
-.cv-download:hover {
-    background: #292521;
-    color: #fff;
-    border-color: #292521;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
-}
-
-.cv-download:hover .cv-icon {
-    transform: translateY(3px);
-}
-
-/* Theme Toggle Button */
-.theme-btn {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(40, 35, 30, 0.14);
-    background: #fff;
-    color: #292521;
-    font-size: 19px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.theme-btn:hover {
-    transform: rotate(20deg);
-    background: #292521;
-    color: #fff;
-}
-
-/* Navigation Alignment */
-.links {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-@media (max-width: 768px) {
-    .cv-download {
-        height: 40px;
-        padding: 0 13px;
-        font-size: 13px;
-    }
-
-    .theme-btn {
-        width: 40px;
-        height: 40px;
-        min-width: 40px;
-    }
-}
-
     #bar {
       position: fixed;
       top: env(safe-area-inset-top, 0px);
@@ -1257,59 +1175,44 @@
         grid-template-columns: 1fr
       }
     }
+
+    .links a.cvb {
+      background: linear-gradient(120deg, var(--wine), var(--rose));
+      color: #fff;
+      margin: 0 6px;
+      box-shadow: 0 8px 20px -10px var(--rose)
+    }
+
+    .links a.cvb:hover {
+      color: #fff;
+      background: linear-gradient(120deg, var(--wine), var(--rose));
+      transform: translateY(-2px)
+    }
+
+    [hidden] {
+      display: none !important
+    }
   </style>
 </head>
 
 <body>
   <div id="bar"></div>
   <div id="cur"></div>
-  
-<header>
-  <div class="wrap">
-    <nav aria-label="Main">
-
-      <a class="logo" href="#top">
-        <i>M</i>Manjot Kaur
-      </a>
-
-      <div class="links" id="links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#wins">Achievements</a>
-        <a href="#service">Volunteering</a>
-        <a href="#skills">Skills</a>
-        <a href="#credentials">Credentials</a>
-        <a href="#contact">Contact</a>
-
-        <!-- CV Download Button -->
-        <a
-          href="https://drive.google.com/file/d/1-R7mvMZAnW1h9zNqc4vFc7VyggO799SN/view?usp=sharing"
-          class="ib cv-download"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Download CV">
-          ↓ Download CV
-        </a>
-
-        <!-- Theme Button -->
-        <button class="ib" id="theme"
-          aria-label="Switch colour theme">
-          ◐
-        </button>
-      </div>
-
-      <!-- Mobile Menu Button -->
-      <button class="ib" id="menu"
-        aria-label="Open menu"
-        aria-expanded="false">
-        ☰
-      </button>
-
-    </nav>
-  </div>
-</header>
-
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main">
+        <a class="logo" href="#top"><i>M</i>Manjot Kaur</a>
+        <div class="links" id="links">
+          <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a
+            href="#wins">Achievements</a><a href="#service">Volunteering</a><a href="#skills">Skills</a><a
+            href="#credentials">Credentials</a><a href="#contact">Contact</a>
+          <a class="cvb" id="cv" href="Manjot_Kaur_CV.docx" download>Download CV</a><button class="ib" id="theme"
+            aria-label="Switch colour theme">◐</button>
+        </div>
+        <button class="ib" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+      </nav>
+    </div>
+  </header>
 
   <main id="top">
     <section class="hero">
@@ -1360,7 +1263,7 @@
           </div>
           <div class="st rv">
             <div class="card stat"><b data-n="2" data-s=" yrs">0</b><span>Finance and accounts support</span></div>
-            <div class="card stat"><b data-n="8.34" data-d="2">0</b><span>BBA CGPA</span></div>
+            <div class="card stat"><b data-n="9.09" data-d="2">0</b><span>MBA CGPA</span></div>
             <div class="card stat"><b data-n="5">0</b><span>Professional certificates</span></div>
             <div class="card stat"><b data-n="15000" data-p="₹">0</b><span>Prize won at Management Mosaic 3.0</span>
             </div>
@@ -1714,6 +1617,20 @@
         var m = 'manjot.jhutty001@icloud.com';
         if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(m).then(function () { say('Email copied') }, function () { say(m) }) } else { say(m) }
       };
+
+      /* download CV */
+      var cvl = $('#cv');
+      if (window.claude && window.claude.use && window.CV_B64) {
+        cvl.hidden = true;
+        window.claude.use('downloads').then(function (d) {
+          if (!d) return; cvl.hidden = false;
+          cvl.addEventListener('click', function (e) {
+            e.preventDefault();
+            var bin = atob(window.CV_B64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++)u[i] = bin.charCodeAt(i);
+            d.save({ filename: 'Manjot_Kaur_CV.docx', data: new Blob([u]) }).then(function () { say('CV saved') }, function (err) { if (!err || err.code !== 'declined') say('Could not save the CV here') });
+          });
+        }).catch(function () { });
+      }
 
       /* hero sparkles */
       var cv = $('#spark'), cx = cv.getContext('2d'), P = [], W, H;
