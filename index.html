@@ -121,25 +121,89 @@
       max-width: 100%;
       display: block
     }
+
+/* CV Download Button */
 .cv-download {
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 8px 14px;
-  border: 1px solid currentColor;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 17px;
+    border: 1px solid rgba(40, 35, 30, 0.14);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.65);
+    color: #292521;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.cv-icon {
+    font-size: 18px;
+    font-weight: 500;
+    transition: transform 0.3s ease;
 }
 
 .cv-download:hover {
-  transform: translateY(-2px);
-  opacity: 0.8;
+    background: #292521;
+    color: #fff;
+    border-color: #292521;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
 }
+
+.cv-download:hover .cv-icon {
+    transform: translateY(3px);
+}
+
+/* Theme Toggle Button */
+.theme-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(40, 35, 30, 0.14);
+    background: #fff;
+    color: #292521;
+    font-size: 19px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+    transform: rotate(20deg);
+    background: #292521;
+    color: #fff;
+}
+
+/* Navigation Alignment */
+.links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+@media (max-width: 768px) {
+    .cv-download {
+        height: 40px;
+        padding: 0 13px;
+        font-size: 13px;
+    }
+
+    .theme-btn {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+}
+
     #bar {
       position: fixed;
       top: env(safe-area-inset-top, 0px);
@@ -1225,7 +1289,7 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Download CV">
-          ↓ CV
+          ↓ Download CV
         </a>
 
         <!-- Theme Button -->
